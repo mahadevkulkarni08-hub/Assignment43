@@ -11,7 +11,7 @@ from sklearn.metrics import accuracy_score
 def GetData(path):
     data = pd.read_csv(path)
     print("Size of Dataset :", len(data))
-    print(data)
+    print(data.head())
     return data
 
 
@@ -27,8 +27,8 @@ def PrepareData(data):
     data['Wether'] = le_wether.fit_transform(data['Wether'])
     data['Temperature'] = le_temperature.fit_transform(data['Temperature'])
     data['Play'] = le_play.fit_transform(data['Play'])   
-    print("Encoded Dataset :")
-    print(data)
+    print("Encoded Dataset Successfully :")
+
 
     
     X = data[['Wether', 'Temperature']]
@@ -43,6 +43,7 @@ def PrepareData(data):
 def TrainModel(X, y, K):
     model = KNeighborsClassifier(n_neighbors=K)
     model.fit(X, y)   
+    return model
 
 
 # ------------------------------------------------------------------
@@ -91,10 +92,10 @@ def MarvellousPlay(path):
 
     X, y, le_wether, le_temperature, le_play = PrepareData(data)
     model = TrainModel(X, y, K=3)
-    wether = input("\nEnter Weather (Sunny / Overcast / Rainy) : ")
-    temperature = input("Enter Temperature (Hot / Mild / Cool) : ")
+    Wether = input("\nEnter Weather (Sunny / Overcast / Rainy) : ")
+    Temperature = input("Enter Temperature (Hot / Mild / Cool) : ")
 
-    result = TestData(model, wether, temperature, le_wether, le_temperature, le_play)
+    result = TestData(model, Wether, Temperature, le_wether, le_temperature, le_play)
     print("Predicted result of Play :", result)
     CheckAccuracy(X, y)
 
